@@ -130,19 +130,32 @@ paths:
           content:
             application/json:
               schema:
-                allOf:
-                  - $ref: '#/components/schemas/SuccessResponse'
-                  - type: object
-                    properties:
-                      data:
-                        $ref: '#/components/schemas/Product'
-              example:
-                success: true
-                traceId: 'trace-004'
-                data:
-                  id: 1
-                  name: 'Apple iPhone 15'
-                  price: 1200
+                type: object
+                required:
+                  - id
+                  - name
+                  - price
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  price:
+                    type: integer
+                # allOf:
+                # - $ref: '#/components/schemas/SuccessResponse'
+                # - type: object
+                #   properties:
+                #     data:
+                #       $ref: '#/components/schemas/Product'
+
+              # example:
+              #   success: true
+              #   traceId: 'trace-004'
+              #   data:
+              #     id: 1
+              #     name: 'Apple iPhone 15'
+              #     price: 1200
         '400':
           description: Bad request
           content:
