@@ -110,10 +110,20 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProductInput'
-            example:
-              name: 'Apple iPhone 15'
-              price: 1200
+              # $ref: '#/components/schemas/ProductInput'
+              type: object
+              required:
+                - name
+                - price
+              properties:
+                name:
+                  type: string
+                price:
+                  type: integer
+                  format: int64
+              example:
+                name: 'Apple iPhone 15'
+                price: 1200
       responses:
         '201':
           description: Return newly created product
